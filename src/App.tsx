@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useState } from 'react';
+import { AboutMeSection } from './components/AboutMeSection';
 import { ApproachSection } from './components/ApproachSection';
 import { CommitmentContactSection } from './components/CommitmentContactSection';
 import { Footer } from './components/Footer';
@@ -46,6 +47,7 @@ export default function App() {
 
       <main>
         <HeroSection onExploreProgrammes={handleExploreProgrammes} />
+        <AboutMeSection />
         <ApproachSection />
         <FoundationSection />
         <ProgrammesSection onEnquireProgramme={handleEnquireProgramme} />

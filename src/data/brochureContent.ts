@@ -21,6 +21,41 @@ export const BRAND_IDENTITY = {
     'We partner with graduates, employers, institutions and leaders to create learning experiences that are practical, relevant and connected to measurable outcomes. Our goal is not simply to train a workforce, but to transform how people think, work, lead and create value.',
 };
 
+export interface OfficeLocation {
+  name: string;
+  label: string;
+  addressLines: string[];
+  phone: string;
+  phoneHref: string;
+}
+
+export const OFFICE_LOCATIONS: OfficeLocation[] = [
+  {
+    name: 'Revolving Change',
+    label: 'Strategic Partnership',
+    addressLines: [
+      'Location',
+      'Im Erlengrund 17',
+      'DE 53757 Sankt Augustin',
+      'Germany',
+    ],
+    phone: '+33 6 80 86 61 44',
+    phoneHref: '+33680866144',
+  },
+  {
+    name: 'Workforce Development Hub Limited',
+    label: 'Nigeria Offices',
+    addressLines: [
+      'Abuja Hub',
+      'No. 23. Ibrahim Waziri Crescent Abuja',
+      'Jos Hub',
+      'A10 New Yingi Layout Rayfield Jos Plateau State',
+    ],
+    phone: '+2348033541790',
+    phoneHref: '+2348033541790',
+  },
+];
+
 export interface ValueChainStage {
   index: string;
   label: string;

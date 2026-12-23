@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, RotateCcw } from 'lucide-react';
+import { Check, Copy, MapPin, Phone, RotateCcw } from 'lucide-react';
 import {
   BRAND_IDENTITY,
   FLAGSHIP_PROGRAMMES,
+  OFFICE_LOCATIONS,
 } from '../data/brochureContent';
 
 interface CommitmentContactSectionProps {
@@ -125,6 +126,39 @@ export function CommitmentContactSection({
               <p className="mt-5 text-base leading-[1.72] text-[#4A5A6D]">
                 {BRAND_IDENTITY.commitment}
               </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {OFFICE_LOCATIONS.map((location) => (
+                <article
+                  key={location.name}
+                  className="rounded-[18px] border border-[#D5DCE4]/80 bg-[#FAF6F0] p-5"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#B8470A]">
+                    {location.label}
+                  </p>
+                  <h3 className="mt-1 font-display text-base font-bold text-[#0E2949]">
+                    {location.name}
+                  </h3>
+                  <div className="mt-3 flex gap-2 text-sm leading-[1.55] text-[#4A5A6D]">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0B71A9]" aria-hidden="true" />
+                    <address className="not-italic">
+                      {location.addressLines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
+                  </div>
+                  <a
+                    href={`tel:${location.phoneHref}`}
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0B71A9] hover:text-[#085A88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B71A9]"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {location.phone}
+                  </a>
+                </article>
+              ))}
             </div>
 
             <div className="soft-panel overflow-hidden rounded-[24px] bg-[#EFEAE2] aspect-[4/3] border border-[#D5DCE4]/70">

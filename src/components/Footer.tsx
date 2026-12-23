@@ -23,6 +23,9 @@ export function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-[#C9D5E3]"
           >
+            <a href="#about-me" className="hover:text-[#FA922B] transition-colors whitespace-nowrap">
+              About Me
+            </a>
             <a href="#approach" className="hover:text-[#FA922B] transition-colors whitespace-nowrap">
               Approach
             </a>
